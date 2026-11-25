@@ -1,0 +1,72 @@
+{
+  "project": "TicketDedupRouter",
+  "number": 30,
+  "status": "local_run_passed",
+  "timestamp_utc": "2026-11-21T04:31:12Z",
+  "duration_seconds": 5.45595121383667,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.6",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "mcp": "2.3.0"
+  },
+  "source_sha256": {
+    "common.py": "6824312bac56d81a071760617f624272948f76fcae8190f8168a8911c8f7e8b0",
+    "experiment.py": "5ae394efb1b89d9b678e1cc9fb6890d5ae6794268dc411dc946ad019f8829b6c",
+    "run.py": "f59c8f7399ab614d89f8a565b96f60875e75284d439fe5a38bd6837c730dfdbf"
+  },
+  "result": {
+    "routing_accuracy": 1.0,
+    "duplicate_cases": [
+      {
+        "a": 0,
+        "b": 1,
+        "duplicate": true,
+        "cosine": 0.9477031230926514,
+        "predicted": true
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "duplicate": false,
+        "cosine": 0.7434321045875549,
+        "predicted": false
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "duplicate": false,
+        "cosine": 0.7730867862701416,
+        "predicted": false
+      },
+      {
+        "a": 0,
+        "b": 3,
+        "duplicate": false,
+        "cosine": 0.02846594527363777,
+        "predicted": false
+      }
+    ],
+    "duplicate_threshold": 0.8,
+    "checks": [
+      "Routing texts separated",
+      "Actual pretrained pair similarities"
+    ],
+    "scope": "Small authored ticket experiment with learned routing and fixed cosine duplicate threshold. Different accounts intentionally challenge topic-only matching."
+  },
+  "models_used": [
+    {
+      "kind": "encoder",
+      "config_sha256": "fc00f0ca1c3380f17937a4050908dd2cf743c36bebe437cf448b8aa4e7ddfe4d",
+      "upstream_model": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+      "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+      "weights_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433"
+    }
+  ],
+  "publication_note": "Local fixture checks passed, not independent validation or user approval. Review this run before publishing."
+}

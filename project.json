@@ -1,0 +1,15 @@
+{
+  "number": 30,
+  "name": "TicketDedupRouter",
+  "short": "Ticket routing and similarity",
+  "summary": "Combine trained routing on pretrained features with inspectable incident-pair duplicate challenges.",
+  "profile": "deep",
+  "timeout": 600,
+  "scope": "Small authored ticket experiment with learned routing and fixed cosine duplicate threshold. Different accounts intentionally challenge topic-only matching.",
+  "skills": [
+    "Python",
+    "Machine Learning",
+    "Data Processing",
+    "Software Testing"
+  ]
+}

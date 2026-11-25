@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TicketDedupRouter</title><style>body{font:16px system-ui;background:#0c1524;color:#ecf4ff;max-width:1100px;margin:40px auto;padding:24px}h1{font-size:40px}p{line-height:1.6;color:#bfd0df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#14283b;border-radius:16px;padding:24px}strong{color:#58e0b8}</style><h1>TicketDedupRouter</h1><p><strong>Measured local experiment</strong> · 2026-11-21T04:31:12Z</p><p>Small authored ticket experiment with learned routing and fixed cosine duplicate threshold. Different accounts intentionally challenge topic-only matching.</p><pre>{
+  &quot;routing_accuracy&quot;: 1.0,
+  &quot;duplicate_cases&quot;: [
+    {
+      &quot;a&quot;: 0,
+      &quot;b&quot;: 1,
+      &quot;duplicate&quot;: true,
+      &quot;cosine&quot;: 0.9477031230926514,
+      &quot;predicted&quot;: true
+    },
+    {
+      &quot;a&quot;: 0,
+      &quot;b&quot;: 2,
+      &quot;duplicate&quot;: false,
+      &quot;cosine&quot;: 0.7434321045875549,
+      &quot;predicted&quot;: false
+    },
+    {
+      &quot;a&quot;: 1,
+      &quot;b&quot;: 2,
+      &quot;duplicate&quot;: false,
+      &quot;cosine&quot;: 0.7730867862701416,
+      &quot;predicted&quot;: false
+    },
+    {
+      &quot;a&quot;: 0,
+      &quot;b&quot;: 3,
+      &quot;duplicate&quot;: false,
+      &quot;cosine&quot;: 0.02846594527363777,
+      &quot;predicted&quot;: false
+    }
+  ],
+  &quot;duplicate_threshold&quot;: 0.8,
+  &quot;checks&quot;: [
+    &quot;Routing texts separated&quot;,
+    &quot;Actual pretrained pair similarities&quot;
+  ],
+  &quot;scope&quot;: &quot;Small authored ticket experiment with learned routing and fixed cosine duplicate threshold. Different accounts intentionally challenge topic-only matching.&quot;
+}</pre><p>Authored small fixtures unless explicitly stated otherwise. Inspect errors, assumptions and limitations before sharing. No automatic external actions.</p></html>
