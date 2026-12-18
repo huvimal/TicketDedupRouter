@@ -1,0 +1,55 @@
+:root { --ink: #1f2330; --soft: #596074; --line: #d4d8e1; --rail: #626a7e; --go: #25c46d; --go-ink: #04713a; --stop: #ff5d47; color-scheme: light; font: 400 1.02rem/1.5 'Nunito Sans Variable', sans-serif; color: var(--ink); background: #fff }
+* { box-sizing: border-box }
+body { margin: 0 }
+button, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 2px solid var(--ink); border-radius: 4px; padding: .45rem 1.1rem; font-weight: 700 }
+button:disabled { opacity: .4; cursor: default }
+h1, h2, p, ul, ol { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+:focus-visible { outline: 3px solid #2f6bff; outline-offset: 2px }
+.link { border: 0; padding: .3rem 0; text-decoration: underline; text-underline-offset: .2em; font-weight: 600 }
+.solid { background: var(--ink); color: #fff; margin-top: .7rem }
+header, main { padding: 0 clamp(1rem, 5vw, 4rem) }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem }
+h1 { font: 700 clamp(1.7rem, 4.8vw, 3.4rem)/1.2 'Unbounded Variable', sans-serif; letter-spacing: -.035em; margin: 1.6rem 0 }
+h2 { font: 600 1.06rem/1.4 'Unbounded Variable', sans-serif; letter-spacing: -.015em }
+
+.yard { background: var(--ink); color: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; padding: 2.4rem clamp(1rem, 5vw, 4rem) }
+.write { position: relative }
+.write label { position: absolute; bottom: calc(100% + .5rem); color: #c3c8d6 }
+.write textarea { width: 100%; border: 0; border-radius: 4px 0 0 4px; padding: 1rem 1.1rem; font-size: 1.3rem; line-height: 1.4; font-weight: 600; background: #fff; color: var(--ink); resize: vertical; display: block }
+.state { position: absolute; top: calc(100% + .7rem); font-size: .92rem; color: #c3c8d6 }
+progress { position: absolute; top: calc(100% + 2.4rem); width: 90%; accent-color: var(--go); height: 6px }
+.tracks { display: grid; grid-template-columns: minmax(4rem, 1fr) minmax(0, 1.5fr) }
+.tracks svg { width: 100%; height: 100%; display: block }
+.tracks path { fill: none; stroke: var(--rail); stroke-width: 5; vector-effect: non-scaling-stroke }
+.tracks .go { stroke: var(--go); stroke-width: 9; animation: run .4s ease-out }
+.tracks .go.stop { stroke: var(--stop) }
+@keyframes run { from { opacity: 0 } }
+.tracks ol { display: grid; grid-auto-rows: 52px }
+.tracks li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1rem; margin: 5px 0; background: #2d3242; border-radius: 0 4px 4px 0; color: #dfe2ea; min-width: 0; line-height: 1.2 }
+.tracks li b { overflow-wrap: anywhere; font-weight: 600 }
+.tracks li span { font-variant-numeric: tabular-nums }
+.tracks li.on { background: var(--go); color: #06210f }
+.tracks li.on b { font-weight: 800 }
+.tracks li.on.stop { background: var(--stop); color: #2b0600 }
+
+main section { margin-top: 2.6rem }
+.problem { margin-top: 1.4rem; color: #b01c08; font-weight: 700 }
+.quiet { color: var(--soft); max-width: 62ch; margin-top: .4rem }
+.near li { display: flex; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid var(--line); padding: .7rem 0; max-width: 58rem }
+.near b { color: var(--go-ink); text-align: right }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.8rem, 5vw, 4rem); border-top: 2px solid var(--ink); padding-top: 1.4rem }
+output { color: var(--go-ink) }
+input[type=range] { width: 100%; max-width: 26rem; accent-color: var(--go-ink); margin: .8rem 0 .4rem }
+.auto { font-size: 1.15rem }
+.mixed li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; border-bottom: 1px solid var(--line); padding: .5rem 0; overflow-wrap: anywhere }
+small { margin-left: auto; color: var(--soft); font-size: .9rem }
+.acts { margin: .9rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem }
+.cols { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem }
+.cols label { font-size: .9rem; color: var(--soft); display: grid }
+select { border: 1.5px solid var(--line); border-radius: 4px; background: #fff; padding: .35rem .5rem; max-width: 13rem; color: var(--ink); font-size: 1rem }
+footer { margin: 3rem 0; color: var(--soft); display: flex; gap: 1.5rem; flex-wrap: wrap }
+footer a { color: var(--ink) }
+@media (max-width: 50rem) { .yard { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-block: 1.4rem 2rem } .write label, .state, progress { position: static } .write label { display: block; margin-bottom: .5rem } .state { margin-top: .6rem } .write textarea { border-radius: 4px; font-size: 1.12rem } .tracks { grid-template-columns: 3.4rem minmax(0, 1fr) } .pair { grid-template-columns: minmax(0, 1fr) } }
+@media (prefers-reduced-motion: reduce) { .tracks .go { animation: none } }
