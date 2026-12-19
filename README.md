@@ -1,51 +1,78 @@
-# TicketDedupRouter
+# TicketRouter
 
-Combine trained routing on pretrained features with inspectable incident-pair duplicate challenges.
+Teach a classifier with your own past tickets, in the browser, and let it route only what it is sure about. Training takes seconds and no ticket leaves the page.
 
-**Specific scope:** Small authored ticket experiment with learned routing and fixed cosine duplicate threshold. Different accounts intentionally challenge topic-only matching.
+![A ticket taking the track to the warranty team](docs/demo.png)
 
-**A small personal engineering experiment, not a deployed product.** Read `experiment.py`, measured `reports/RESULTS.md` after running, and the explicit result scope before presenting this project.
+## What it does
 
-## Reproduce
+- Learns from a CSV or JSON file with a text and a label column, up to 60,000 tickets and 300 labels
+- Asks how often you want it to be right, and sends the rest to a person
+- Shows past tickets that explain a decision, and the labels it mixes up most
+- Routes a whole file, and marks tickets that repeat an earlier one
 
-Python 3.11. Standalone installation:
+## Results
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -B run.py
-Start-Process .\reports\report.html
+Official training and test parts of three public datasets:
+
+| Dataset | Labels | Right label | Training time |
+| --- | ---: | ---: | ---: |
+| Banking77 | 77 | 90.2% | 12 s |
+| CLINC150 | 150 | 92.0% | 21 s |
+| PhoATIS (Vietnamese) | 24 | 92.2% | 5 s |
+
+Fine-tuned BERT reaches 93.7% on Banking77 and a frozen BERT 87.2% ([Casanueva et al., 2020, table 3](https://arxiv.org/abs/2003.04807)).
+
+**Does it keep its promise?** You ask for 95%, it decides how sure it must be from a self-test on your own tickets:
+
+| Dataset | Wanted | Routed by the app | Right among those |
+| --- | ---: | ---: | ---: |
+| Banking77 | 95% | 89.4% | **95.6%** |
+| Banking77 | 98% | 79.4% | 97.8% |
+| CLINC150 | 95% | 100.0% | **92.0%** |
+| PhoATIS | 95% | 100.0% | **92.2%** |
+
+- **It keeps the promise on Banking77 and misses it by 3 points on the other two.** There the test questions differ more from the training ones, so the self-test was too hopeful. The app says so beside the slider.
+- **Questions that fit no label are only caught with a strict setting.** At 98% it sent 87.5% of 1,000 such questions in CLINC150 to a person, at 95% none.
+
+[Full report](reports/benchmark.md)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Past tickets] --> B[Words, pairs, letter groups]
+    B --> C[Softmax regression in a web worker]
+    B --> D[Self-test on parts it has not seen]
+    D --> E[How sure is sure enough]
+    C --> F{New ticket}
+    E --> F
+    F -->|sure| G[Team]
+    F -->|not sure| H[A person]
 ```
 
-CPU PyTorch packages can be installed first from https://download.pytorch.org/whl/cpu. Optional models use **local safetensors**, no remote model code. `common.py` documents model discovery locations and environment variables. The series manager shares an environment to avoid 36 duplicate environments; this repository also includes its own requirements for standalone use.
+- **Letter groups of three and four** let it cope with typos and word endings in any language written with spaces.
+- **The same file always gives the same model**, because the order of training is fixed.
 
-Series installation:
+## Limits
 
-```powershell
-Set-Location "D:\AI-Projects\outputs\AI-40-SelfServe"
-.\.venv\Scripts\python.exe -B manager.py run --project 30
+- It knows words, not meaning. Two wordings with no word in common look unrelated.
+- The model lives until you close the page.
+- The sample tickets are made up.
+
+## Run it
+
+Needs Node 22:
+
+```bash
+npm install
+npm run dev
 ```
 
-Setup profile: **deep**. Additional prerequisites: none beyond profile dependencies. See the series START_HERE.md for complete setup. Never interpret missing models/tools or failed assertions as a successful experiment.
+Checks: `npm test`, `npm run bench` (downloads the datasets), and `npm run build && npm run e2e`.
 
-## Evidence
+The site is static. To publish it on GitHub Pages, open Settings > Pages and set Source to GitHub Actions.
 
-`run.py` runs the actual implementation and its domain assertions. A passing run writes JSON with source SHA-256 fingerprints, dependency versions, actual measured results and scope; Markdown and escaped offline HTML are derived from that JSON. There is no prefilled success report. A failed run saves `private/last-error.txt` and blocks publication-kit generation. Passed checks establish local consistency, not independent scientific validation.
+## The earlier version
 
-## Experimental scope and data
-
-This source is a compact initial experiment. Its exact assumptions, fixture sizes, baseline and limitations are returned in the report's `scope` and result fields. Most data is authored synthetic numerical/text/image/audio fixtures under MIT. Do not describe generated fixtures as real customer data, independently labelled benchmarks or production traffic. Seeds and split logic are visible in source. Do not tune on evaluation outputs and then describe them as untouched test results.
-
-Encoder projects use a pretrained MiniLM base; cached/speculative decoding uses pretrained SmolLM2; speech uses pretrained Whisper. Those weights are **not bundled**, and their upstream licenses and model cards apply. Model setup records pinned revisions. No provider API is used.
-
-For speech, supply only permitted, nonconfidential audio. The optional local Windows speech-synthesis preparation creates **synthetic speech**, which must be labelled as such. Real audio/transcripts and any errors stay under private/. OCR uses a separately installed trusted Tesseract executable; no OCR is mocked if it is missing.
-
-## Presentation and limitations
-
-No guaranteed accuracy, speedup, privacy, security, legal clearance or production suitability. Keep poor results and error slices. Do not compare methods with different data access or invent client impact. Some experiment names reflect the research topic; only the paths implemented and measured here can be claimed. In particular, projection-head training is not transformer-backbone fine-tuning, an authored graph is not optimized hnswlib, synthesized tones are not real environmental recordings, and the image retrieval core is not a deployed network service.
-
-After inspecting a passing run, generate the external publication kit through the series manager. No tool commits, pushes, creates public repositories, posts to LinkedIn or changes Upwork automatically. The software does not contact external inference APIs or execute text as instructions.
-
-## License
-
-Repository code and authored fixtures: MIT, copyright 2026 Le Mai Vinh Hung. Third-party packages/models retain their own licenses. Do not commit model weights, private recordings, credentials or confidential datasets.
+[`python/`](python) holds the first experiment with routing and duplicate incidents.
